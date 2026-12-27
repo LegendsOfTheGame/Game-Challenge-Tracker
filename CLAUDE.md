@@ -32,7 +32,11 @@ Static site for legendmemoria.org. Plain HTML/CSS/JS, no build step, deployed as
     and the daily-reset fix. The Vue move went live still labelled v0.15. v0.15.1 adds the
     version line. v0.15.2 makes the weekly reset follow 10:00 Pacific. v0.15.3 saves the last
     daily and weekly reset in `cm5`, so a reset missed while the page was closed is applied on
-    load. v0.16.0 adds the "Loot X items from Strongholds" challenge (BR only).
+    load. v0.16.0 adds the "Loot X items from Strongholds" challenge (BR only). v0.16.2 adds
+    **Import list**: one challenge on each line, for the dailies or one week.
+- **A new challenge type** needs its pattern in `IMP_RULES` also, or **Import list** does not
+  recognize it. The pattern must match the text of `chText()`. The AI prompt in the import
+  window (`impPrompt()`) takes its challenge texts from the same two places.
 - Season timing is in the `SEASONS` list in the CONSTANTS block near the top of the `<script>`
   in `apex/index.html`. Each entry has `num`, `name`, `start` (season start in UTC, not split
   start), `wks` and `p1Wks` (weeks in Split 1). Add the next season as a new entry when it is
