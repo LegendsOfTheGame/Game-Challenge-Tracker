@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Challenge Memoria">
 <meta name="theme-color" content="#12151d">
-<title>Challenge Memoria · Apex v0.16.2</title>
+<title>Challenge Memoria · Apex v0.16.3</title>
 <link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Barlow:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
@@ -562,7 +562,7 @@ body{background:var(--ink);color:var(--text);font-family:var(--font-body);font-s
            Caps: PATCH stops at 9, so a patch after x.y.9 is x.(y+1).0.
            MINOR stops at 99, so the bump after x.99.z is (x+1).0.0.
            The commit and the update time come from version.json, which the publish step writes. -->
-      <div class="rail-ver"><span id="app-version" data-version="0.16.2">v0.16.2</span><span id="app-build"></span></div>
+      <div class="rail-ver"><span id="app-version" data-version="0.16.3">v0.16.3</span><span id="app-build"></span></div>
     </div>
   </nav>
 
@@ -1243,6 +1243,8 @@ function scoreMains(){
   const curWn=getCurWk(),cp=getCurPart(),partStart=partStartWk(cp);
   const dailyLeg=S.daily.fixed.play4.legend;
   const dailyCls=LEG_CLASS[dailyLeg]||"";
+  // A completed daily gives no priority to its class.
+  const dailyOpen=(S.daily.fixed.play4.val||0)<4;
 
   const results=[];
   CLASSES.forEach(cls=>{
@@ -1264,7 +1266,7 @@ function scoreMains(){
       });
     }
     // dailyMatch flag for sort priority — does NOT add to displayed stars
-    const dailyMatch=(LEG_CLASS[leg]||"")===(LEG_CLASS[dailyLeg]||"");
+    const dailyMatch=dailyOpen&&(LEG_CLASS[leg]||"")===dailyCls;
     results.push({leg,cls,score,stars,matching,dailyMatch});
   });
 

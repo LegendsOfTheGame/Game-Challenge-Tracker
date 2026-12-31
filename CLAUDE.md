@@ -34,6 +34,7 @@ Static site for legendmemoria.org. Plain HTML/CSS/JS, no build step, deployed as
     daily and weekly reset in `cm5`, so a reset missed while the page was closed is applied on
     load. v0.16.0 adds the "Loot X items from Strongholds" challenge (BR only). v0.16.2 adds
     **Import list**: one challenge on each line, for the dailies or one week.
+    v0.16.3: a completed daily legend no longer puts its class first in Best Pick.
 - **A new challenge type** needs its pattern in `IMP_RULES` also, or **Import list** does not
   recognize it. The pattern must match the text of `chText()`. The AI prompt in the import
   window (`impPrompt()`) takes its challenge texts from the same two places.
