@@ -37,6 +37,7 @@ Static site for legendmemoria.org. Plain HTML/CSS/JS, no build step, deployed as
     v0.16.3: a completed daily legend no longer puts its class first in Best Pick.
     v0.16.4: **Import list** compares a line only with weeks of the same split, and lets the
     player select the week when the game repeats a challenge in one split.
+    v0.17.0 adds the "Perform X Mantle Boosts in any mode" challenge.
 - **A new challenge type** needs its pattern in `IMP_RULES` also, or **Import list** does not
   recognize it. The pattern must match the text of `chText()`. The AI prompt in the import
   window (`impPrompt()`) takes its challenge texts from the same two places.
